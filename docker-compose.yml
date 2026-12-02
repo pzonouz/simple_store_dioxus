@@ -1,5 +1,5 @@
 services:
-  db:
+  postgres:
     image: postgres
     restart: unless-stopped
     environment:
@@ -11,5 +11,22 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql
 
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: secret
+      # Disable login requirement for convenience (not recommended for production)
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: 'False'
+    ports:
+      - "5050:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      - postgres
+
 volumes:
   pgdata:
+  pgadmin_data:

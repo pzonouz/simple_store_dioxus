@@ -1,7 +1,8 @@
+use crate::{
+    components::{admin_navbar::AdminNavbar, main_navbar::MainNavbar},
+    views::{Admin, CategoriesAdmin, Home},
+};
 use dioxus::prelude::*;
-
-use crate::components::{AdminNavbar, MainNavbar};
-use crate::views::{Admin, Home};
 
 #[derive(Debug, Clone, Routable, PartialEq)]
 pub enum Route {
@@ -12,6 +13,8 @@ pub enum Route {
     #[layout(AdminNavbar)]
     #[route("/admin")]
     Admin {},
+    #[route("/admin/categories")]
+    CategoriesAdmin {},
     // #[route("/blog/:id")]
     // Blog { id: i32 },
 }

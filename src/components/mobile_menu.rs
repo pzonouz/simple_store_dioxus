@@ -1,6 +1,8 @@
-use crate::shared::MenuItem;
 use dioxus::prelude::*;
 
+use crate::shared::types::MenuItem;
+
+//using daisyui
 #[component]
 fn RecursiveMobileMenu(item: MenuItem) -> Element {
     if let Some(children) = item.children.clone() {

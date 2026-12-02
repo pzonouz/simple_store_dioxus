@@ -4,4 +4,3 @@ pub struct MenuItem {
     pub href: Option<String>,
     pub children: Option<Vec<MenuItem>>,
 }
-pub struct Cateogry {}

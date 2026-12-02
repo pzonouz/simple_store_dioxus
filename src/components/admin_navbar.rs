@@ -2,7 +2,7 @@ use std::sync::LazyLock;
 
 use dioxus::prelude::*;
 
-use crate::{components::MobileMenu, route::Route, shared::MenuItem};
+use crate::{components::mobile_menu::MobileMenu, route::Route, shared::types::MenuItem};
 
 static ADMINMENU: LazyLock<Vec<MenuItem>> = LazyLock::new(|| {
     vec![
@@ -34,6 +34,8 @@ static ADMINMENU: LazyLock<Vec<MenuItem>> = LazyLock::new(|| {
         },
     ]
 });
+
+// daisyui
 #[component]
 pub fn AdminNavbar() -> Element {
     rsx! {

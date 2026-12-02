@@ -1,7 +1,5 @@
-mod admin_navbar;
-mod main_navbar;
-mod mobile_menu;
-
-pub use admin_navbar::AdminNavbar;
-pub use main_navbar::MainNavbar;
-pub use mobile_menu::MobileMenu;
+pub mod admin_navbar;
+pub mod category_form;
+pub mod collapsible;
+pub mod main_navbar;
+pub mod mobile_menu;

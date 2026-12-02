@@ -1,7 +1,8 @@
 use dioxus::prelude::*;
-
 mod components;
+mod models;
 mod route;
+mod server;
 mod shared;
 mod views;
 
