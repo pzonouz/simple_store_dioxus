@@ -1,6 +1,6 @@
 {
   "db_name": "PostgreSQL",
-  "query": "SELECT * FROM categories",
+  "query": "SELECT \n         c.id,\n         c.name,\n         c.parent,\n         p.name as parent_name\n         FROM categories c\n         JOIN categories p ON c.parent=p.id\n         WHERE c.id=$1",
   "describe": {
     "columns": [
       {
@@ -35,16 +35,30 @@
             "name": "parent"
           }
         }
+      },
+      {
+        "ordinal": 3,
+        "name": "parent_name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "categories",
+            "name": "name"
+          }
+        }
       }
     ],
     "parameters": {
-      "Left": []
+      "Left": [
+        "Uuid"
+      ]
     },
     "nullable": [
       false,
       false,
-      true
+      true,
+      false
     ]
   },
-  "hash": "002d293c501005c025256289cb7ef4f89f767c53ad62a544b68cb7e8f6750c96"
+  "hash": "148cf14fb254dcb4c4ff0a757a5facd3bb72a4e0b90a4d83eb12e116a888a4eb"
 }

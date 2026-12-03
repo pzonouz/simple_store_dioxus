@@ -6,14 +6,13 @@ use std::collections::HashMap;
 use validator::Validate;
 
 #[component]
-pub fn CategoryForm(on_created:EventHandler<()>) -> Element {
+pub fn CategoryForm(on_created: EventHandler<()>) -> Element {
     let mut errors: Signal<HashMap<String, Vec<String>>> = use_signal(|| HashMap::new());
-    let mut categories = use_resource(move || async move {
-        get_all_categories().await.unwrap_or_default()
-    });
+    let mut categories =
+        use_resource(move || async move { get_all_categories().await.unwrap_or_default() });
     rsx! {
         form {
-            id:"category_form",
+            id: "category_form",
             onsubmit: move |e| {
                 e.prevent_default();
                 errors.clear();
@@ -29,7 +28,9 @@ pub fn CategoryForm(on_created:EventHandler<()>) -> Element {
                         spawn(async move {
                             match create_category(input.name, input.parent).await {
                                 Ok(_) => {
-                                    document::eval("document.getElementById('category_form').reset()");
+                                    document::eval(
+                                        "document.getElementById('category_form').reset()",
+                                    );
                                     categories.restart();
                                     on_created.call(());
                                 }
@@ -61,10 +62,10 @@ pub fn CategoryForm(on_created:EventHandler<()>) -> Element {
                 legend { class: "fieldset-legend", "والد" }
                 select { name: "parent", class: "select w-full",
                     option { disabled: true, selected: true, "بدون والد" }
-                    if let Some(list)=&*categories.read(){
-                    for category in list {
-                        option { value: category.id.to_string(), "{category.name}" }
-                    }
+                    if let Some(list) = &*categories.read() {
+                        for category in list {
+                            option { value: category.id.to_string(), "{category.name}" }
+                        }
                     }
                 }
             }

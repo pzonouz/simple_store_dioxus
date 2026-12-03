@@ -6,10 +6,11 @@ use dioxus::prelude::*;
 
 #[component]
 pub fn CategoriesAdmin() -> Element {
-    let mut categories = use_resource( || async {
-        get_all_categories().await.unwrap_or_default()    });
+    let mut categories = use_resource(|| async { get_all_categories().await.unwrap_or_default() });
     rsx! {
-        Collapsible { CategoryForm {on_created:move|_| categories.restart()} }
+        Collapsible {
+            CategoryForm { on_created: move |_| categories.restart() }
+        }
         div { class: "overflow-x-auto",
             table { class: "table",
                 thead {
@@ -28,14 +29,15 @@ pub fn CategoriesAdmin() -> Element {
                     }
                 }
                 tbody {
-                    if let Some(list)=&*categories.read(){
-                    for (index , category) in list.iter().enumerate() {
-                        tr {
-                            td { "{index+1}" }
-                            td { "{category.name}" }
-                            td { "{category.name}" }
+                    if let Some(list) = &*categories.read() {
+                        for (index , category) in list.iter().enumerate() {
+                            tr {
+                                td { "{index+1}" }
+                                td { "{category.name}" }
+                                td { "{category.parent_name.clone().unwrap_or_default()}" }
+                            }
                         }
-                    }}
+                    }
                 }
             }
         }

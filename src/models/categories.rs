@@ -9,15 +9,11 @@ pub struct CategoryCreate {
     pub parent: Option<Uuid>,
 }
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Validate)]
+#[cfg_attr(feature = "server", derive(sqlx::FromRow))]
 pub struct Category {
     pub id: Uuid,
-    #[validate(length(min = 1))]
+    #[validate(length(min = 1, message = "نام را وارد کنید"))]
     pub name: String,
     pub parent: Option<Uuid>,
-}
-#[cfg_attr(feature = "server", derive(sqlx::FromRow))]
-pub struct CategorySql {
-    pub id: Uuid,
-    pub name: String,
-    pub parent: Option<Uuid>,
+    pub parent_name: Option<String>,
 }
